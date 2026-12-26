@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PASS'Région jeunes — refonte proposée (démo non officielle)</title>
+<meta name="description" content="Proposition de refonte du PASS'Région jeunes : solde, avantages, partenaires, carte virtuelle et bons plans. Démo non officielle, données fictives.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Vraies icônes vectorielles (style Lucide), aucun emoji -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/><path d="M9 22v-8h6v8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.3C7.5 3.4 12 3.6 12 8ZM12 8s4.5.2 4.5-2.3C16.5 3.4 12 3.6 12 8Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1Z"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="m3 9 9-6 9 6M4 21h16M6 21v-9M10 21v-9M14 21v-9M18 21v-9M3 12h18"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 8c2.5 0 2.5 2.5 5 2.5S9.5 8 12 8s2.5 2.5 5 2.5S19.5 8 22 8M2 14c2.5 0 2.5 2.5 5 2.5S9.5 14 12 14s2.5 2.5 5 2.5S19.5 14 22 14M2 20c2.5 0 2.5 2.5 5 2.5S9.5 20 12 20s2.5 2.5 5 2.5S19.5 20 22 20"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5"/><path d="m11.5 12.5 9-9M17 6l3 3M14 9l2.5 2.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M13 8v5l3.5 2 1.5 5M13 13h-4l-2.5 6M8 10.5c-2.8.6-4.8 3-4.8 6a6 6 0 0 0 10.3 4.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 0 1 5.5.7c0 1.8-2.7 2.1-2.7 3.8M12 17.5v.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- Barre latérale : visible sur ordinateur, devient la barre du bas sur téléphone -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="bubble"><b>PASS'<span>Région</span></b><span class="jeunes">jeunes</span></div>
+      <small class="brand-sub">Auvergne-Rhône-Alpes<br>Refonte proposée</small>
+    </div>
+    <nav aria-label="Navigation principale">
+      <button class="on" data-view="home"><svg class="ic"><use href="#i-home"/></svg><span>Accueil</span></button>
+      <button data-view="partners"><svg class="ic"><use href="#i-pin"/></svg><span>Partenaires</span></button>
+      <button data-view="card"><svg class="ic"><use href="#i-qr"/></svg><span>Ma carte</span></button>
+      <button data-view="discover"><svg class="ic"><use href="#i-gift"/></svg><span>Bons plans</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="badge"><i></i> Démo non officielle · données fictives</span>
+      <div class="user-chip">
+        <span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span><b>Alex Martin</b><small>Compte de démonstration</small></span>
+        <button class="icon-btn theme-btn" aria-label="Basculer le mode sombre"><svg class="ic"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <!-- En-tête téléphone uniquement -->
+    <header class="topbar">
+      <div>
+        <div class="bubble"><b>PASS'<span>Région</span></b><span class="jeunes">jeunes</span></div>
+        <small class="brand-sub">Auvergne-Rhône-Alpes · refonte proposée</small>
+      </div>
+      <button class="icon-btn theme-btn" aria-label="Basculer le mode sombre"><svg class="ic"><use href="#i-moon"/></svg></button>
+    </header>
+    <span class="badge badge-mobile"><i></i> Démo non officielle · données fictives</span>
+
+    <main>
+      <section class="view active" id="view-home">
+        <h1>Salut Alex, tout ton pass d’un coup d’œil.</h1>
+        <p class="sub">Plus besoin de fouiller : ton solde, tes avantages et ce qui expire bientôt sont ici.</p>
+        <div class="home-top">
+          <div class="hero">
+            <small>Solde total disponible</small>
+            <div class="balance">87,50&nbsp;€</div>
+            <p>sur 4 avantages actifs</p>
+            <div class="hero-row"><span class="pill">Valable jusqu’au 30 juin 2027</span><span class="red-dot"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+          </div>
+          <div class="alert">
+            <div class="dot"><svg class="ic"><use href="#i-clock"/></svg></div>
+            <div><b>15&nbsp;€ livres expirent dans 21 jours</b><span>On te préviendra avant, promis. Tu peux aussi chercher une librairie partenaire.</span>
+            <button class="link-btn" data-go="partners">Trouver une librairie</button></div>
+          </div>
+        </div>
+        <div class="section-head"><h2>Tes avantages</h2><span>Clique pour le détail et l’historique</span></div>
+        <div class="adv" id="advantages"></div>
+        <div class="section-head"><h2>Accès rapide</h2></div>
+        <div class="quick">
+          <button data-go="partners"><svg class="ic"><use href="#i-pin"/></svg>Partenaires</button>
+          <button data-go="card"><svg class="ic"><use href="#i-qr"/></svg>Ma carte</button>
+          <button data-go="discover"><svg class="ic"><use href="#i-gift"/></svg>Bons plans</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-partners">
+        <h1>Trouver un partenaire</h1>
+        <p class="sub">Cherche par nom ou par ville, filtre par envie, garde tes préférés en favori.</p>
+        <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cinéma, Saint-Étienne, librairie…" aria-label="Rechercher un partenaire"></label>
+        <div class="chips" id="chips"></div>
+        <div class="partners-grid" id="partners"></div>
+      </section>
+
+      <section class="view" id="view-card">
+        <h1>Ta carte virtuelle</h1>
+        <p class="sub">À montrer chez un partenaire. Ici, c’est un QR de démonstration : il ne donne accès à rien.</p>
+        <div class="card-layout">
+          <div>
+            <div class="virtual">
+              <div class="top"><div class="vname">PASS'<span>Région</span><span class="jeunes">jeunes</span></div><span class="year">2026–2027</span></div>
+              <div class="bottom"><div class="num">•••• •••• •••• DÉMO</div><div class="holder">Alex Martin</div></div>
+            </div>
+            <div class="actions">
+              <button class="btn secondary" data-toast="Dans la vraie version : blocage immédiat de la carte."><svg class="ic"><use href="#i-shield"/></svg>Carte perdue</button>
+              <button class="btn" data-toast="Aide et contact : à brancher sur les vrais canaux."><svg class="ic"><use href="#i-help"/></svg>Aide &amp; contact</button>
+            </div>
+          </div>
+          <div class="qr-wrap">
+            <div class="qr" id="qr" aria-label="QR code de démonstration"></div>
+            <p><b>QR de démonstration</b><br>Le vrai code n’apparaîtra que dans la version connectée à ton compte.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-discover">
+        <h1>Bons plans</h1>
+        <p class="sub">Des idées pour utiliser ton pass avant qu’il ne dorme au fond d’un tiroir.</p>
+        <div class="deals-grid" id="deals"></div>
+        <div class="section-head"><h2>À ne pas rater</h2></div>
+        <div class="info-grid">
+          <div class="alert"><div class="dot"><svg class="ic"><use href="#i-bell"/></svg></div><div><b>Rappels d’expiration</b><span>30 jours, 7 jours, puis la veille. Réglables, jamais envahissants.</span></div></div>
+          <div class="alert"><div class="dot"><svg class="ic"><use href="#i-access"/></svg></div><div><b>Pensé pour tout le monde</b><span>Gros textes, contrastes vérifiés, navigation au clavier et lecteur d’écran.</span></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-box">
+    <div class="grab"></div>
+    <div id="sheet-content"></div>
+    <button class="btn" id="sheet-close" style="width:100%;margin-top:20px">Fermer</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
